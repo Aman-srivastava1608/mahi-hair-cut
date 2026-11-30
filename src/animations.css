@@ -1,0 +1,40 @@
+﻿.reading-progress{position:fixed;inset:0 0 auto;height:3px;z-index:150;background:#c9a96e;transform-origin:0 50%;pointer-events:none;box-shadow:0 0 14px #c9a96e70}
+@media(prefers-reduced-motion:no-preference){
+/* Each line enters independently; content stays in the accessibility tree. */
+.hero h1>span,.hero h1>em{animation:headline-reveal 1.25s cubic-bezier(.16,1,.3,1) both;transform-origin:bottom left}
+.hero h1>span:nth-child(1){animation-delay:.12s}.hero h1>span:nth-child(2){animation-delay:.29s}.hero h1>em{animation-delay:.49s}
+.hero .eyebrow{animation:detail-reveal .85s .1s both}.hero-copy{animation:detail-reveal .9s .65s both}.hero-actions{animation:detail-reveal .9s .83s both}.hero-bottom{animation:detail-reveal 1s 1s both}
+.hero-frame{animation:frame-reveal 1.8s .2s cubic-bezier(.22,1,.36,1) both;transform-origin:top right}
+.hero-seal{animation:seal-arrive 1.5s .7s cubic-bezier(.22,1,.36,1) both}.hero-seal>svg{animation:scissor-turn 8s 2s ease-in-out infinite}
+.scroll-cue>span{animation:scroll-nudge 2.4s 2s ease-in-out infinite}
+.brand-strip{display:block;overflow:hidden;padding:30px 0}.marquee-track{display:flex;width:max-content;animation:brand-marquee 38s linear infinite}.marquee-group{display:flex;align-items:center;gap:45px;padding-right:45px;flex-shrink:0;white-space:nowrap}.marquee-group>span{font-size:11px;letter-spacing:3px}.marquee-group>svg{width:18px;color:var(--gold)}.brand-strip:hover .marquee-track{animation-play-state:paused}
+.service>svg{transition:transform .5s cubic-bezier(.22,1,.36,1),color .3s}.service:hover>svg{transform:rotate(-20deg) scale(1.15);color:#e6c994}.service h3{transition:color .3s}.service:hover h3{color:#ddc392}
+.package{transition:transform .45s cubic-bezier(.22,1,.36,1),box-shadow .45s,border-color .35s}.package:hover{transform:translateY(-7px);border-color:#c9a96e90;box-shadow:0 25px 55px #0004}
+.btn{translate:var(--magnet-x,0px) var(--magnet-y,0px);transition:translate .3s cubic-bezier(.22,1,.36,1),background .3s,color .3s,box-shadow .3s;overflow:hidden;isolation:isolate}.btn:after{content:'';position:absolute;inset:-100% -40%;pointer-events:none;background:linear-gradient(110deg,transparent 42%,#fff3 50%,transparent 58%);transform:translateX(-100%);z-index:-1}.btn:hover:not(:disabled):after{animation:button-sheen .8s ease-out}
+.gallery-photo:after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(230px circle at var(--pointer-x,50%) var(--pointer-y,50%),#c9a96e28,transparent 70%);opacity:0;transition:opacity .4s}.gallery-photo:hover:after{opacity:1}.gallery-photo>span>span{transition:transform .4s}.gallery-photo:hover>span>span{transform:rotate(90deg)}
+.overlay{animation:overlay-in .25s ease-out}.booking-modal{animation:dialog-in .55s cubic-bezier(.16,1,.3,1)}.lightbox figure{animation:dialog-in .45s cubic-bezier(.16,1,.3,1)}
+.mobile-menu{animation:menu-curtain .6s cubic-bezier(.22,1,.36,1)}.mobile-menu>a{animation:nav-item .65s cubic-bezier(.22,1,.36,1) both}.mobile-menu>a:nth-of-type(1){animation-delay:.08s}.mobile-menu>a:nth-of-type(2){animation-delay:.13s}.mobile-menu>a:nth-of-type(3){animation-delay:.18s}.mobile-menu>a:nth-of-type(4){animation-delay:.23s}.mobile-menu>a:nth-of-type(5){animation-delay:.28s}.mobile-menu>a:nth-of-type(6){animation-delay:.33s}
+.about-photo{overflow:hidden}.about-photo img{transition:filter .8s,scale 1s cubic-bezier(.22,1,.36,1)}.about-photo:hover img{filter:saturate(.7);scale:1.025}
+@supports(animation-timeline:view()){
+.craft-image img{animation:craft-parallax linear both;animation-timeline:view();animation-range:entry 0% exit 100%;height:115%;object-fit:cover}
+.footer-wordmark{animation:wordmark-rise linear both;animation-timeline:view();animation-range:entry 0% entry 100%}
+}
+}
+/* Static layout remains identical when movement is disabled. */
+.marquee-track{display:flex;width:max-content}.marquee-group{display:flex;align-items:center;gap:45px;padding-right:45px;flex-shrink:0;white-space:nowrap}.brand-strip{overflow:hidden}.marquee-group>svg{flex-shrink:0}
+@keyframes headline-reveal{from{opacity:0;transform:translateY(65px) rotate(2deg);clip-path:inset(0 0 100% 0);filter:blur(6px)}to{opacity:1;transform:translateY(0) rotate(0);clip-path:inset(-15% -5% -20% -5%);filter:blur(0)}}
+@keyframes detail-reveal{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes frame-reveal{from{opacity:0;transform:scale(.94);clip-path:inset(0 0 100% 0)}to{opacity:1;transform:scale(1);clip-path:inset(0)}}
+@keyframes seal-arrive{from{opacity:0;transform:rotate(-25deg) scale(.65)}to{opacity:1;transform:rotate(10deg) scale(1)}}
+@keyframes scissor-turn{0%,80%,100%{transform:rotate(0)}88%{transform:rotate(-22deg)}94%{transform:rotate(12deg)}}
+@keyframes scroll-nudge{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+@keyframes brand-marquee{to{transform:translateX(-50%)}}
+@keyframes button-sheen{to{transform:translateX(100%)}}
+@keyframes overlay-in{from{opacity:0}to{opacity:1}}
+@keyframes dialog-in{from{opacity:0;transform:translateY(35px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes menu-curtain{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+@keyframes nav-item{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes craft-parallax{from{transform:translateY(-6%)}to{transform:translateY(5%)}}
+@keyframes wordmark-rise{from{opacity:.3;transform:translateY(55px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:760px){.marquee-group{gap:28px;padding-right:28px}.marquee-group>span{font-size:9px;letter-spacing:2px}.brand-strip{padding:24px 0}.marquee-group>svg{width:16px}.craft-image{height:400px}.craft-image img{min-height:400px}.btn{translate:none}.package:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){.reading-progress{box-shadow:none}.marquee-track{animation:none!important;transform:none!important;width:auto}.marquee-group{white-space:normal;flex-wrap:wrap;justify-content:center;gap:15px;padding:0}.marquee-group:not(:first-child){display:none}.marquee-group>span{font-size:10px}.brand-strip{display:block;padding:24px 6%}.btn{translate:none}.craft-image img{height:100%}.hero h1>span,.hero h1>em{clip-path:none;filter:none}}
