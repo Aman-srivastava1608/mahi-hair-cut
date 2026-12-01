@@ -1,9 +1,9 @@
 const photo = (id, width = 1400) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${width}&q=85`;
 export const config = {
   name: 'Mahi Hair Saloon', tagline: 'Style. Confidence. Perfection.',
-  address: 'Nakulba Chowk, Near Bangla Mukhi Mandir', phone: '', whatsapp: '',
+  address: 'Nakulba Chowk, Near Bangla Mukhi Mandir', phone: '+919708027246', whatsapp: '919708027246',
   hours: { label: '9:00 AM - 9:00 PM', open: '09:00', close: '21:00' },
-  googleMaps: '', instagram: '', facebook: '',
+  googleMaps: 'https://maps.app.goo.gl/BpKfPj4tk1FNgxPn8', googleMapsEmbed: 'https://www.google.com/maps?q=26.1194333,85.3986368&z=17&output=embed', instagram: '', facebook: '',
   images: {
     hero: photo('photo-1503951914875-452162b0f3f1', 2200),
     about: photo('photo-1621605815971-fbc98d665033'),
@@ -27,6 +27,7 @@ export const config = {
   offers:[{name:'The Everyday Edit',items:'Classic haircut + beard styling',detail:'Your essentials, brought together.',price:150},{name:'The Complete Ritual',items:'Hair styling + hair spa + facial',detail:'Make a little more time for yourself.',price:600},{name:'The Groom Edit',items:'Haircut + beard styling + facial + groom styling',detail:'A considered look for the occasion.',price:1500}],
 };
 export const validPhone = value => /^\+?[1-9]\d{7,14}$/.test(value);
-export const whatsappUrl = message => validPhone(config.whatsapp) ? `https://wa.me/${config.whatsapp.replace(/\D/g,'')}?text=${encodeURIComponent(message)}` : null;
+export const whatsappUrl = message => validPhone(config.whatsapp) ? `https://wa.me/${config.whatsapp.replace(/\D/g,'')}?text=${encodeURIComponent(message)}` : null;
+
 
 export const formatPrice = price => Number.isFinite(price) ? new Intl.NumberFormat('en-IN', {style:'currency', currency:'INR', maximumFractionDigits:0}).format(price) : 'Contact for Pricing';
